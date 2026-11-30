@@ -42,7 +42,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
     base_install_dir = base_target_dir / Path("install")
     base_libs_dir = base_target_dir / Path("libs")
     common_repo_ref = "main"
-    cscmake_version = "1.2.0-rc1"
+    cscmake_version = "1.2.0"
 
     repos: RepoRefBuildPublishConfigDict = {
         "csBlockMatrix": RepoRefBuildPublishConfig(common_repo_ref, BuildConfig.DEBUG_RELEASE_RELWITHDEBINFO_PARANOID),
