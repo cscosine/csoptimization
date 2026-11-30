@@ -42,7 +42,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
     base_install_dir = base_target_dir / Path("install")
     base_libs_dir = base_target_dir / Path("libs")
     common_repo_ref = "main"
-    cscmake_version = "1.1.0"
+    cscmake_version = "1.2.0-rc1"
 
     repos: RepoRefBuildPublishConfigDict = {
         "csBlockMatrix": RepoRefBuildPublishConfig(common_repo_ref, BuildConfig.DEBUG_RELEASE_RELWITHDEBINFO_PARANOID),
@@ -62,7 +62,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
         name="csoptimization",
         # staggered weekly run (UTC), one project at a time in the build-train order (no shared runners)
         schedule=Cron.weekly(DayOfWeek.MON, hour=4, minute=10),
-        version="0.1.1",
+        version="0.1.2",
         base_install_dir=base_install_dir,
         additional_files_list=[Path("csoptimization_config.py")],
         repo_dependencies_dict=library_dependencies,
