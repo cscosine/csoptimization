@@ -7,6 +7,7 @@ from csorchestrator.application.cli.cli import orchestrator_main_with_default_ru
 from csorchestrator.application.factory.factory import OptionalOrchestratorWithReport
 from csorchestrator.application.recipes.checkout_build import (
     build_repos,
+    check_repos_quality,
     checkout_repos,
     create_and_upload_artifacts,
 )
@@ -41,8 +42,8 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
     base_target_dir = Path("_csw")
     base_install_dir = base_target_dir / Path("install")
     base_libs_dir = base_target_dir / Path("libs")
-    common_repo_ref = "main"
-    cscmake_version = "1.2.0"
+    common_repo_ref = "feature/tidy-coverage"  # the libraries on csCMake 1.3.0 (configurations, quality checks)
+    cscmake_version = "1.3.0-rc2"
 
     repos: RepoRefBuildPublishConfigDict = {
         "csBlockMatrix": RepoRefBuildPublishConfig(common_repo_ref, BuildConfig.DEBUG_RELEASE_RELWITHDEBINFO_PARANOID),
@@ -62,7 +63,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
         name="csoptimization",
         # staggered weekly run (UTC), one project at a time in the build-train order (no shared runners)
         schedule=Cron.weekly(DayOfWeek.MON, hour=4, minute=10),
-        version="0.1.2",
+        version="0.2.0",
         base_install_dir=base_install_dir,
         additional_files_list=[Path("csoptimization_config.py")],
         repo_dependencies_dict=library_dependencies,
@@ -117,6 +118,11 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
         base_install_dir=base_install_dir,
         repos_auto_search_list=built_first_party_libs,
     )
+
+    # ----------------------------------------------------------------
+    # last: the quality checks of csCMake (tidy, coverage, sanitize) of the libraries, in Ubuntu 24.04 x64 Clang (the
+    # project's .venv first: ./setup.sh)
+    check_repos_quality(orchestrator=o, base_target_dir=base_target_dir, repos=built_first_party_libs)
 
     # single return point
     if report.has_errors():
