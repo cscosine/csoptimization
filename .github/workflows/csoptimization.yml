@@ -383,7 +383,7 @@ jobs:
       with:
         repository: cscosine/csBlockMatrix.git
         path: _csw/csBlockMatrix
-        ref: feature/tidy-coverage
+        ref: main
         fetch-depth: '1'
         token: ${{ secrets.ACTIONS_ORG_ACCESS }}
     - name: csNelson Git clone/pull-ff
@@ -391,7 +391,7 @@ jobs:
       with:
         repository: cscosine/csNelson.git
         path: _csw/csNelson
-        ref: feature/tidy-coverage
+        ref: main
         fetch-depth: '1'
         token: ${{ secrets.ACTIONS_ORG_ACCESS }}
     - name: Run command install apt packages
