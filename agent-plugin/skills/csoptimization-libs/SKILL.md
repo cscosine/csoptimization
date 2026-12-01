@@ -14,7 +14,7 @@ patterns of the tests rather than guessing.
 
 | Need | Library | Where to look |
 |---|---|---|
-| nonlinear least squares (calibration, pose graph, bundle adjustment) | csNelson | headers `csNelson/*.hpp`; tests `csNelson/tests/` (one problem per section layout); `samples/` (`Problems.hpp`, performance samples on a bundle adjustment problem) |
+| nonlinear least squares (calibration, pose graph, bundle adjustment) | csNelson | headers `csNelson/*.hpp`; tests `csNelson/tests/TestPointsProblem.cpp` (a `SingleSection` with unary and binary edges, solved by Gauss-Newton and Levenberg-Marquardt); `samples/` (`Problems.hpp`, performance samples on a bundle adjustment problem) |
 | block-structured matrices (Hessians, Schur complement), dense or sparse | csBlockMatrix | headers `csBlockMatrix/*.hpp`; `samples/`; tests |
 
 csNelson's model (from its README and headers):
