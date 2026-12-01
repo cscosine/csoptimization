@@ -6,7 +6,7 @@ claude_plugins:
 - csorchestrator
 - csfoundation
 - csoptimization
-csorchestrator_version: feature/tidy-coverage
+csorchestrator_version: v0.1.3-rc1
 description: Non-linear optimisation libraries
 kind: project
 project_name: csoptimization

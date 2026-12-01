@@ -43,7 +43,7 @@ def create_orchestrator() -> OptionalOrchestratorWithReport:
     base_install_dir = base_target_dir / Path("install")
     base_libs_dir = base_target_dir / Path("libs")
     common_repo_ref = "feature/tidy-coverage"  # the libraries on csCMake 1.3.0 (configurations, quality checks)
-    cscmake_version = "1.3.0-rc2"
+    cscmake_version = "1.3.0-rc3"
 
     repos: RepoRefBuildPublishConfigDict = {
         "csBlockMatrix": RepoRefBuildPublishConfig(common_repo_ref, BuildConfig.DEBUG_RELEASE_RELWITHDEBINFO_PARANOID),
