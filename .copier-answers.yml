@@ -6,7 +6,7 @@ claude_plugins:
 - csorchestrator
 - csfoundation
 - csoptimization
-csorchestrator_version: v0.1.4
+csorchestrator_version: next
 description: Non-linear optimisation libraries
 kind: project
 project_name: csoptimization

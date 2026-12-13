@@ -17,7 +17,7 @@ source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
 `setup.sh` creates `.venv`, installs the project with its development tools and csorchestrator, and installs the
 pre-commit hooks.
 
-csorchestrator: `setup.sh` installs the pinned version (v0.1.4). Another one:
+csorchestrator: `setup.sh` installs the pinned version (next). Another one:
 `./setup.sh --csorchestrator=<tag or branch>`; a local clone, editable: `./setup.sh --csorchestrator=../csorchestrator`
 (Windows: `.\setup.ps1 -CsOrchestrator <...>`).
 
@@ -83,3 +83,33 @@ Every day:
   "Debug the launch target (Catch2 test spec)" (a test name or a `[tag]`).
 - Install (for the next libraries, the deployments): command palette, "CMake: Install".
 <!-- cs-template:end -->
+
+## Overview
+
+**csoptimization** builds the cscosine optimisation C++ libraries from source on Linux, macOS and Windows (`x64` and
+`arm64`) and releases them as binary packages. The recipe, [`csoptimization_project.py`](csoptimization_project.py), is
+written with csorchestrator 1.0's project API; the GitHub workflow
+([`.github/workflows/csoptimization.yml`](.github/workflows/csoptimization.yml)) is generated from it.
+
+```bash
+csorchestrator --recipe csoptimization_project.py describe         # what each step does
+csorchestrator --recipe csoptimization_project.py run              # the variants of this machine
+csorchestrator --recipe csoptimization_project.py generate github  # the workflow, after a change of the recipe
+```
+
+The version is the one of [`pyproject.toml`](pyproject.toml). Pushing its tag (`v0.3.0-rc1`) builds every variant and
+publishes the GitHub release of that tag.
+
+## Libraries
+
+Built from `cscosine/<repo>`, at the ref of the recipe, in the configurations debug, release, relWithDebInfo and
+paranoid.
+
+| Repository | What | Needs |
+|---|---|---|
+| csBlockMatrix | block-structured dense and sparse matrices | csCore (csfoundation), eigen3 |
+| csNelson | nonlinear least squares | csBlockMatrix, csCore, eigen3; csLie and csCamera for its samples only |
+
+Their tests need Catch2. What csCore needs comes with it, from its release: fmt, libassert and the others of
+third_party_base_libs, and `libomp-dev` for clang on Ubuntu. Both providers are GitHub releases; csfoundation must be
+built against the same version of third_party_base_libs as the one the recipe names.
