@@ -14,6 +14,7 @@ from csorchestrator.api.project import Project, standard_profiles
 from csorchestrator.api.recipe import Recipe
 from csorchestrator.backends.github_workflow import FromGit
 from csorchestrator.domain.package import Use
+from csorchestrator.domain.quality import Check
 from csorchestrator.toolbox import cscmake
 from csorchestrator.toolbox.cscmake import DEBUG, PARANOID, REL_WITH_DEB_INFO, RELEASE, CsCMake
 
@@ -25,6 +26,8 @@ CSCMAKE_REF = "v1.4.0-rc3"
 BRANCH = "feature/csorchestrator-1.0"
 """The libraries on csCMake's ``src`` layouts: a branch of each until the move to 1.0 is merged."""
 CONFIGURATIONS = (DEBUG, RELEASE, REL_WITH_DEB_INFO, PARANOID)
+CHECKS = (Check.TIDY, Check.COVERAGE, Check.SANITIZE)
+"""On GitHub in one job, Ubuntu 24.04 x64 Clang; here with ``run -p quality``, of what is built."""
 
 
 def create_recipe() -> Recipe:
@@ -33,10 +36,10 @@ def create_recipe() -> Recipe:
     tpl = p.provider("third_party_base_libs", version="0.2.0-rc1")
     foundation = p.provider("csfoundation", version="0.5.0-rc1")
 
-    block_matrix = p.repo("csBlockMatrix", ref=BRANCH).build(CsCMake(*CONFIGURATIONS))
+    block_matrix = p.repo("csBlockMatrix", ref=BRANCH).build(CsCMake(*CONFIGURATIONS, checks=CHECKS))
     block_matrix.depends_on(foundation["csCore"], tpl["eigen3"]).depends_on(tpl["Catch2"], use=Use.TEST).publish()
 
-    nelson = p.repo("csNelson", ref=BRANCH).build(CsCMake(*CONFIGURATIONS))
+    nelson = p.repo("csNelson", ref=BRANCH).build(CsCMake(*CONFIGURATIONS, checks=CHECKS))
     nelson.depends_on(block_matrix, foundation["csCore"], tpl["eigen3"]).depends_on(tpl["Catch2"], use=Use.TEST)
     nelson.depends_on(foundation["csLie", "csCamera"], use=Use.BUILD_ONLY)  # its samples: a bundle adjustment
     nelson.publish()
