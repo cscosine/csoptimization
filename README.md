@@ -97,8 +97,9 @@ csorchestrator --recipe csoptimization_project.py run              # the variant
 csorchestrator --recipe csoptimization_project.py generate github  # the workflow, after a change of the recipe
 ```
 
-The version is the one of [`pyproject.toml`](pyproject.toml). Pushing its tag (`v0.3.0-rc1`) builds every variant and
-publishes the GitHub release of that tag.
+The version is the one of [`pyproject.toml`](pyproject.toml). The tag `v0.3.0-rc1` builds every variant and
+publishes a pre-release; `v0.3.0`, on the same commit, publishes the files of the last candidate as the final release,
+nothing built again.
 
 ## Libraries
 
