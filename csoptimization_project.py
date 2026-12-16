@@ -2,21 +2,26 @@
 """csoptimization on csorchestrator 1.0 (branch ``feature/csorchestrator-1.0``): the optimisation libraries built for
 every platform against the releases of csfoundation and third_party_base_libs.
 
-    csorchestrator --recipe csoptimization_project.py describe
-    csorchestrator --recipe csoptimization_project.py run
-    csorchestrator --recipe csoptimization_project.py generate github
+    csorchestrator describe
+    csorchestrator run
+    csorchestrator generate github
 """
 
 import tomllib
 from pathlib import Path
 
-from csorchestrator.api.project import Project, standard_profiles
-from csorchestrator.api.recipe import Recipe
-from csorchestrator.backends.github_workflow import FromGit
-from csorchestrator.domain.package import Use
-from csorchestrator.domain.quality import Check
-from csorchestrator.toolbox import cscmake
-from csorchestrator.toolbox.cscmake import DEBUG, PARANOID, REL_WITH_DEB_INFO, RELEASE, CsCMake
+from csorchestrator.api import (
+    DEBUG,
+    PARANOID,
+    REL_WITH_DEB_INFO,
+    RELEASE,
+    Check,
+    CsCMake,
+    Project,
+    Recipe,
+    Use,
+    cscmake,
+)
 
 GIT = "https://github.com/cscosine"
 VERSION = tomllib.loads((Path(__file__).parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -43,4 +48,4 @@ def create_recipe() -> Recipe:
     nelson.depends_on(block_matrix, foundation["csCore"], tpl["eigen3"]).depends_on(tpl["Catch2"], use=Use.TEST)
     nelson.depends_on(foundation["csLie", "csCamera"], use=Use.BUILD_ONLY)  # its samples: a bundle adjustment
     nelson.publish()
-    return p.recipe(profiles=standard_profiles(), csorchestrator=FromGit("next"))
+    return p.recipe()
