@@ -95,27 +95,35 @@ jobs:
           - variant: csv1-macos-macos15-arm64-generic-appleclang-default-ninjamulticonfig
             runner: macos-15
             multi_config: true
+            system_packages: "true"
           - variant: csv1-macos-macos15-arm64-generic-appleclang-default-xcode
             runner: macos-15
             multi_config: true
+            system_packages: "true"
           - variant: csv1-macos-macos26-arm64-generic-appleclang-default-ninjamulticonfig
             runner: macos-26
             multi_config: true
+            system_packages: "true"
           - variant: csv1-macos-macos26-arm64-generic-appleclang-default-xcode
             runner: macos-26
             multi_config: true
+            system_packages: "true"
           - variant: csv1-windows-v10-x64-generic-msvc-default-msvc2022
             runner: windows-2022
             multi_config: true
+            system_packages: "true"
           - variant: csv1-windows-v10-x64-generic-msvc-default-msvc2026
             runner: windows-2025-vs2026
             multi_config: true
+            system_packages: "true"
           - variant: csv1-windows-v10-x64-generic-msvcclang-default-msvc2022
             runner: windows-2022
             multi_config: true
+            system_packages: "true"
           - variant: csv1-windows-v10-x64-generic-msvcclang-default-msvc2026
             runner: windows-2025-vs2026
             multi_config: true
+            system_packages: "true"
     steps:
       - name: Checkout csCMake (v1.4.0-rc3)
         uses: actions/checkout@v6
@@ -145,7 +153,7 @@ jobs:
       - name: Install csorchestrator (next)
         shell: bash
         run: "python -m pip install 'csorchestrator @ git+https://github.com/cscosine/csorchestrator.git@next'"
-      - name: Download packages of third_party_base_libs 0.2.0-rc1, csfoundation 0.5.0-rc1
+      - name: Download packages of third_party_base_libs 0.2.0-rc1, csfoundation 0.5.0-rc2
         shell: bash
         env:
           CSORCHESTRATOR_PROVIDERS: |
@@ -154,7 +162,7 @@ jobs:
               "avoid": ["generic", "compiler", "compiler-version", "generator"],
               "providers": {
                 "third_party_base_libs": {"version": "0.2.0-rc1", "packages": ["eigen3", "Catch2"]},
-                "csfoundation": {"version": "0.5.0-rc1", "packages": ["csCore", "csLie", "csCamera"]}
+                "csfoundation": {"version": "0.5.0-rc2", "packages": ["csCore", "csLie", "csCamera"]}
               },
               "variants": {
                 "csv1-linux-ubuntu22.04-x64-generic-gcc-default-ninjamulticonfig": {"system": "linux", "platform": {"host": "linux", "os_version": "ubuntu22.04", "architecture": "x64", "architecture_variant": "generic", "compiler": "gcc", "compiler_version": "default", "generator": "ninjamulticonfig"}, "chosen": {}},
@@ -180,8 +188,7 @@ jobs:
               }
             }
         run: "csorchestrator-ci provide --variant ${{ matrix.variant }} --workspace _csw"
-      - name: Install system packages
-        if: "${{ matrix.system_packages }}"
+      - name: Install what the builds need of the system
         shell: bash
         run: "csorchestrator-ci system --variant ${{ matrix.variant }} --workspace _csw"
       - name: "csBlockMatrix: configure (multi-config)"
@@ -404,7 +411,7 @@ jobs:
               "version": "0.3.0",
               "providers": {
                 "third_party_base_libs": "0.2.0-rc1",
-                "csfoundation": "0.5.0-rc1"
+                "csfoundation": "0.5.0-rc2"
               },
               "packages": {
                 "csBlockMatrix": {"kind": "binaries", "depends": [], "uses": [{"provider": "csfoundation", "package": "csCore"}, {"provider": "third_party_base_libs", "package": "eigen3"}]},

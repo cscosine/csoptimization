@@ -34,7 +34,7 @@ def create_recipe() -> Recipe:
     p = Project("csoptimization", variants=cscmake.default_variants(), git=GIT, depth=1, version=VERSION)
     p.repo("csCMake", ref=CSCMAKE_REF)
     tpl = p.provider("third_party_base_libs", version="0.2.0-rc1")
-    foundation = p.provider("csfoundation", version="0.5.0-rc1")
+    foundation = p.provider("csfoundation", version="0.5.0-rc2")
 
     block_matrix = p.repo("csBlockMatrix", ref=BRANCH).build(CsCMake(*CONFIGURATIONS, checks=CHECKS))
     block_matrix.depends_on(foundation["csCore"], tpl["eigen3"]).depends_on(tpl["Catch2"], use=Use.TEST).publish()
