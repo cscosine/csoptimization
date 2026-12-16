@@ -45,12 +45,16 @@ csCore `core` / `eigenUtils`, csBlockMatrix for csNelson) are found by their pac
 
 ## Getting them into a project
 
-A csorchestrator project takes the prebuilt packages from the csoptimization release (its provider): in
-`<name>_config.py`, a `ManifestGithub(org="cscosine", git_repo="csoptimization", project_name="csoptimization",
-project_version="0.1.0", release_tag="v0.1.0")` and the libraries each target needs, e.g.
-`{"csoptimization": {"myApp": ["csNelson"]}}`; csoptimization's own providers (csfoundation, third_party_base_libs)
-come with it. Then `./<name>_project.py generate-github-workflow`. See the `csorchestrator-usage` skill of the
-`csorchestrator` plugin.
+A csorchestrator project takes the prebuilt packages from the csoptimization release (its provider). In its recipe,
+`<name>_project.py`:
+
+```python
+optimization = p.provider("csoptimization", version="0.3.0")
+app.depends_on(optimization["csNelson"])
+```
+
+csoptimization's own providers (csfoundation, third_party_base_libs) come with it, each in the version of that release.
+Then `csorchestrator generate github`. See the `csorchestrator-usage` skill of the `csorchestrator` plugin.
 
 Release versions: the [csoptimization releases](https://github.com/cscosine/csoptimization/releases). Changing a
 library itself: its repository, built and validated by csoptimization's CI (an inner repository: no CI of its own).
