@@ -19,6 +19,7 @@ from csorchestrator.api import (
     CsCMake,
     Project,
     Recipe,
+    Triggers,
     Use,
     cscmake,
 )
@@ -48,4 +49,5 @@ def create_recipe() -> Recipe:
     nelson.depends_on(block_matrix, foundation["csCore"], tpl["eigen3"]).depends_on(tpl["Catch2"], use=Use.TEST)
     nelson.depends_on(foundation["csLie", "csCamera"], use=Use.BUILD_ONLY)  # its samples: a bundle adjustment
     nelson.publish()
-    return p.recipe()
+    # Monday 05:10 CET: after csfoundation, before csImgTracker
+    return p.recipe(triggers=Triggers(branches=("main",), schedule="10 4 * * 1"))
